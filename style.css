@@ -1,0 +1,475 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    perspective: 1000px;
+}
+
+.card {
+    width: 350px;
+    height: 450px;
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    border-radius: 20px;
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform-style: preserve-3d;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px) rotateX(5deg);
+    box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.cat {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+}
+
+/* 고양이 머리 */
+.cat-head {
+    position: relative;
+    width: 120px;
+    height: 100px;
+    background: #ff9a9e;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    margin: 0 auto;
+    box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 고양이 귀 */
+.cat-ear {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 25px solid #ff9a9e;
+    top: -5px;
+}
+
+.left-ear {
+    left: 15px;
+    transform: rotate(-20deg);
+}
+
+.right-ear {
+    right: 15px;
+    transform: rotate(20deg);
+}
+
+.cat-ear::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 15px solid #ffb3b8;
+    top: 5px;
+    left: -8px;
+}
+
+/* 고양이 얼굴 */
+.cat-face {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* 고양이 눈 */
+.cat-eye {
+    position: absolute;
+    width: 20px;
+    height: 25px;
+    background: #333;
+    border-radius: 50%;
+    top: 25px;
+    animation: blink 3s infinite;
+}
+
+.left-eye {
+    left: 25px;
+}
+
+.right-eye {
+    right: 25px;
+}
+
+.pupil {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pupil-move 2s infinite;
+}
+
+@keyframes blink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+}
+
+@keyframes pupil-move {
+    0%, 100% { transform: translate(-50%, -50%); }
+    50% { transform: translate(-30%, -30%); }
+}
+
+/* 고양이 코 */
+.cat-nose {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid #ff6b9d;
+    top: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* 고양이 입 */
+.cat-mouth {
+    position: absolute;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.mouth-line {
+    position: absolute;
+    width: 15px;
+    height: 2px;
+    background: #333;
+    border-radius: 1px;
+}
+
+.left-line {
+    left: -15px;
+    transform: rotate(-30deg);
+}
+
+.right-line {
+    right: -15px;
+    transform: rotate(30deg);
+}
+
+/* 고양이 수염 */
+.whiskers {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    right: 0;
+    height: 20px;
+}
+
+.whisker {
+    position: absolute;
+    width: 25px;
+    height: 1px;
+    background: #333;
+    top: 0;
+}
+
+.left-whisker-1 { left: -25px; top: 5px; transform: rotate(-10deg); }
+.left-whisker-2 { left: -25px; top: 10px; transform: rotate(-5deg); }
+.left-whisker-3 { left: -25px; top: 15px; transform: rotate(0deg); }
+.right-whisker-1 { right: -25px; top: 5px; transform: rotate(10deg); }
+.right-whisker-2 { right: -25px; top: 10px; transform: rotate(5deg); }
+.right-whisker-3 { right: -25px; top: 15px; transform: rotate(0deg); }
+
+/* 고양이 몸 */
+.cat-body {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 60px;
+    background: #ff9a9e;
+    border-radius: 40px;
+    box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 고양이 발 */
+.cat-paw {
+    position: absolute;
+    width: 20px;
+    height: 15px;
+    background: #ff9a9e;
+    border-radius: 50%;
+    bottom: -10px;
+}
+
+.left-paw {
+    left: 10px;
+}
+
+.right-paw {
+    right: 10px;
+}
+
+/* 고양이 꼬리 */
+.cat-tail {
+    position: absolute;
+    top: 90px;
+    right: -30px;
+    width: 40px;
+    height: 8px;
+    background: #ff9a9e;
+    border-radius: 4px;
+    transform-origin: left center;
+    animation: tail-wag 1.5s ease-in-out infinite;
+}
+
+@keyframes tail-wag {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(20deg); }
+}
+
+/* 카드 텍스트 */
+.card-text {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #333;
+    z-index: 10;
+}
+
+.card-text h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-text p {
+    font-size: 16px;
+    opacity: 0.8;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* 호버 효과 */
+.card:hover .cat-tail {
+    animation-duration: 0.5s;
+}
+
+.card:hover .pupil {
+    animation-duration: 0.5s;
+}
+
+/* 클릭 효과 */
+.card:active {
+    transform: translateY(-5px) rotateX(2deg) scale(0.98);
+}
+
+/* 버튼 컨테이너 */
+.button-container {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* 액션 버튼들 */
+.action-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.action-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.action-btn:hover::before {
+    left: 100%;
+}
+
+/* 춤추기 버튼 */
+.dance-btn {
+    background: linear-gradient(45deg, #ff6b9d, #ff8e9b);
+    color: white;
+}
+
+.dance-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+}
+
+/* 잠자기 버튼 */
+.sleep-btn {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+}
+
+.sleep-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+/* 놀기 버튼 */
+.play-btn {
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    color: white;
+}
+
+.play-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(240, 147, 251, 0.4);
+}
+
+/* 버튼 클릭 효과 */
+.action-btn:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+/* 고양이 애니메이션 클래스들 */
+.cat.dancing {
+    animation: dance 1s ease-in-out infinite;
+}
+
+.cat.sleeping {
+    animation: sleep 2s ease-in-out infinite;
+}
+
+.cat.playing {
+    animation: play 0.8s ease-in-out infinite;
+}
+
+/* 춤추기 애니메이션 */
+@keyframes dance {
+    0%, 100% { 
+        transform: translate(-50%, -50%) rotate(0deg) scale(1); 
+    }
+    25% { 
+        transform: translate(-50%, -50%) rotate(-5deg) scale(1.05); 
+    }
+    50% { 
+        transform: translate(-50%, -50%) rotate(0deg) scale(1.1); 
+    }
+    75% { 
+        transform: translate(-50%, -50%) rotate(5deg) scale(1.05); 
+    }
+}
+
+/* 잠자기 애니메이션 */
+@keyframes sleep {
+    0%, 100% { 
+        transform: translate(-50%, -50%) rotate(0deg); 
+    }
+    50% { 
+        transform: translate(-50%, -50%) rotate(-10deg) scale(0.95); 
+    }
+}
+
+/* 놀기 애니메이션 */
+@keyframes play {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1); 
+    }
+    25% { 
+        transform: translate(-50%, -50%) scale(1.1) rotate(-3deg); 
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(0.9) rotate(0deg); 
+    }
+    75% { 
+        transform: translate(-50%, -50%) scale(1.05) rotate(3deg); 
+    }
+}
+
+/* 잠자는 동안 눈 감기 */
+.cat.sleeping .cat-eye {
+    animation: sleep-blink 2s ease-in-out infinite;
+}
+
+@keyframes sleep-blink {
+    0%, 90%, 100% { transform: scaleY(1); }
+    95% { transform: scaleY(0.1); }
+}
+
+/* 놀 때 꼬리 빠르게 흔들기 */
+.cat.playing .cat-tail {
+    animation: play-tail 0.4s ease-in-out infinite;
+}
+
+@keyframes play-tail {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(30deg); }
+}
+
+/* 반응형 디자인 */
+@media (max-width: 480px) {
+    .card {
+        width: 300px;
+        height: 400px;
+    }
+    
+    .cat {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .cat-head {
+        width: 100px;
+        height: 80px;
+    }
+    
+    .button-container {
+        gap: 10px;
+        margin-top: 20px;
+    }
+    
+    .action-btn {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+}

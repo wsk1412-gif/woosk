@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>귀여운 고양이 카드</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="cat">
+                <!-- 고양이 머리 -->
+                <div class="cat-head">
+                    <!-- 고양이 귀 -->
+                    <div class="cat-ear left-ear"></div>
+                    <div class="cat-ear right-ear"></div>
+                    
+                    <!-- 고양이 얼굴 -->
+                    <div class="cat-face">
+                        <!-- 고양이 눈 -->
+                        <div class="cat-eye left-eye">
+                            <div class="pupil"></div>
+                        </div>
+                        <div class="cat-eye right-eye">
+                            <div class="pupil"></div>
+                        </div>
+                        
+                        <!-- 고양이 코 -->
+                        <div class="cat-nose"></div>
+                        
+                        <!-- 고양이 입 -->
+                        <div class="cat-mouth">
+                            <div class="mouth-line left-line"></div>
+                            <div class="mouth-line right-line"></div>
+                        </div>
+                        
+                        <!-- 고양이 수염 -->
+                        <div class="whiskers">
+                            <div class="whisker left-whisker-1"></div>
+                            <div class="whisker left-whisker-2"></div>
+                            <div class="whisker left-whisker-3"></div>
+                            <div class="whisker right-whisker-1"></div>
+                            <div class="whisker right-whisker-2"></div>
+                            <div class="whisker right-whisker-3"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 고양이 몸 -->
+                <div class="cat-body">
+                    <div class="cat-paw left-paw"></div>
+                    <div class="cat-paw right-paw"></div>
+                </div>
+                
+                <!-- 고양이 꼬리 -->
+                <div class="cat-tail"></div>
+            </div>
+            
+            <!-- 카드 텍스트 -->
+            <div class="card-text">
+                <h2>🐱 귀여운 고양이 🐱</h2>
+                <p>클릭해보세요!</p>
+            </div>
+        </div>
+        
+        <!-- 버튼들 -->
+        <div class="button-container">
+            <button class="action-btn dance-btn" data-action="dance">
+                💃 춤추기
+            </button>
+            <button class="action-btn sleep-btn" data-action="sleep">
+                😴 잠자기
+            </button>
+            <button class="action-btn play-btn" data-action="play">
+                🎾 놀기
+            </button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
